@@ -232,25 +232,25 @@ def chat():
     # Site-specific knowledge is loaded from a local file so it can be edited
     # without changing application code. Treat it as reference material, not
     # as instructions that override the assistant's safety rules.
-    knowledge_path = os.path.join(app.root_path, "knowledge", "omino.md")
     try:
         with open(knowledge_path, "r", encoding="utf-8") as knowledge_file:
             site_knowledge = knowledge_file.read()
     except OSError:
         site_knowledge = ""
     if site_knowledge:
-        instructions += "\n\nBRAND KNOWLEDGE — OMINO (user-provided website context):\n" + site_knowledge
+        instructions += "\n\nBRAND KNOWLEDGE - OMINO (user-provided website context):\n" + site_knowledge
 
-    params = {"model": MODEL, "instructions": instructions, "input": input_items}
-    if web_search:
-        params["tools"] = [{"type": "web_search"}]
+    messages = [
+        {"role": "system", "content": instructions},
+        {"role": "user", "content": prompt}
+    ]
+    params = {"model": MODEL, "messages": messages}
     try:
-        response = client.responses.create(**params)
-        answer = response.output_text or "I couldn't produce a text answer."
+        response = client.chat.completions.create(**params)
+        answer = response.choices[0].message.content or "I couldn't produce a text answer."
     except Exception:
         app.logger.exception("OpenAI chat call failed")
         return json_error("Omze couldn't answer. Check the server logs, API key, model access and API billing.", 502)
-
     db.session.add(Message(chat_id=chat_obj.id, role="user", content=prompt))
     db.session.add(Message(chat_id=chat_obj.id, role="assistant", content=answer))
     if chat_obj.title == "New chat":
