@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Omze Admin{% endblock %}{% block body %}
+<div class="admin-page"><a class="brand" href="/"><span class="logo">O</span> OMZE ADMIN</a><h1>Platform overview</h1><p class="muted">Basic application statistics. This page is restricted to configured administrators.</p><div class="stats"><div><small>Registered users</small><strong>{{ user_count }}</strong></div><div><small>Conversations</small><strong>{{ chat_count }}</strong></div><div><small>Messages</small><strong>{{ message_count }}</strong></div></div><a class="btn" href="/">Return to Omze</a></div>
+{% endblock %}
