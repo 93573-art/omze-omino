@@ -31,12 +31,12 @@ login_manager.login_view = "login"
 csrf = CSRFProtect(app)
 limiter = Limiter(get_remote_address, app=app, default_limits=["120 per hour"], storage_uri=os.getenv("REDIS_URL", "memory://"))
 
-MODEL = os.getenv("OPENAI_MODEL", "gpt-6.2-sol")
-IMAGE_MODEL = os.getenv("OPENAI_IMAGE_MODEL", "gpt-image-2")
-client = OpenAI() if os.getenv("OPENAI_API_KEY") else None
-ALLOWED_EXTENSIONS = {"txt", "md", "pdf", "docx", "png", "jpg", "jpeg", "webp"}
+MODEL = os.getenv("OPENAI_MODEL", "meta-llama/llama-3.1-8b-instruct:free")
+IMAGE_MODEL = os.getenv("OPENAI_IMAGE_MODEL", "gpt-image-1")
+api_key=os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY")
+client=OpenAI(base_url="https://openrouter.ai/api/v1",api_key=api_key) if api_key else None
+ALLOWED_EXTENSIONS = {"txt","md","pdf","docx","png","jpg","webp"}
 MAX_HISTORY = 30
-
 class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(254), unique=True, nullable=False, index=True)
