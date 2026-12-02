@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode=='register' else 'Log in' }} · Omze{% endblock %}{% block body %}
+<div class="auth-page"><a class="brand" href="/"><span class="logo">O</span> OMZE <span class="muted">AI</span></a>
+<form class="auth-card" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="hero-tag">WELCOME TO OMZE</div><h1>{{ 'Create your account' if mode=='register' else 'Welcome back' }}</h1><p class="muted">{{ 'Start your personal AI workspace.' if mode=='register' else 'Log in to continue your conversations.' }}</p>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert">{{ message }}</div>{% endfor %}{% endwith %}
+{% if mode=='register' %}<label>Your name<input name="name" maxlength="60" required autocomplete="name" placeholder="Your name"></label>{% endif %}
+<label>Email address<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" required minlength="10" autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}" placeholder="{{ 'At least 10 characters' if mode=='register' else 'Your password' }}"></label>
+<button class="btn full" type="submit">{{ 'Create account' if mode=='register' else 'Log in' }}</button>
+<div class="auth-foot">{{ 'Already have an account?' if mode=='register' else 'New to Omze?' }} <a href="{{ '/login' if mode=='register' else '/register' }}">{{ 'Log in' if mode=='register' else 'Create an account' }}</a></div>
+</form><p class="tiny">By using Omze, you agree to use it responsibly. Do not upload sensitive information you do not have permission to share.</p></div>
+{% endblock %}
